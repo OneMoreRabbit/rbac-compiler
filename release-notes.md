@@ -69,4 +69,32 @@ reports — link them, don't repeat them.
 
 **Action:** estate-fileserver pins compiled-rbac-plan 0.9 and installs from this tag; other consumers re-pin when convenient (additive).
 
-(Starts from v0.7.1; v0.7.0 and earlier predate this file.)
+## v0.7.0 — 2026-09-18
+
+**TL;DR:** one path convention for every plan entry (written before this file existed; entry added in the 2026-11 clean-up).
+
+- Every emitted path ends in exactly one `/` and never starts with one, whatever the entry's provenance — before this, org-data and agent-surface paths carried two different shapes with nothing saying which.
+- Ships contract compiled-rbac-plan 0.7 (`repin: terms-change`).
+
+**Action:** consumers anchoring on path endings re-anchor; see the 0.7 contract's migration note.
+
+## v0.6.0 — 2026-09-15
+
+**TL;DR:** ADR-0010 — classified surfaces move to the agent host (entry added in the 2026-11 clean-up).
+
+- `meta.path_roots` declares the two roots on two hosts; `identity_parity_required` declares the principals whose numeric ids must match across them.
+- `shares:` overrides on memory/sessions/scratch become a hard validation error (ADR-0010 §8); registry migration is a precondition.
+- Ships contract compiled-rbac-plan 0.6 (`repin: terms-change`) and registry-handoff 0.6 (restamp).
+
+**Action:** remove classified-surface `shares:` overrides before installing; then upgrade, then apply.
+
+## v0.5.0 — 2026-08-25
+
+**TL;DR:** the plan's shape and guarantees put in writing and under test (entry added in the 2026-11 clean-up).
+
+- Documented `agent_private_dirs[]`, the top-level shape, and the required_groups cross-reference guarantee; the guarantees became asserted tests rather than prose.
+- Ships contract compiled-rbac-plan 0.5 (restamp).
+
+**Action:** none — re-pin was a formality.
+
+(Tags v0.4.x and earlier predate both this file and the vault contract records.)
